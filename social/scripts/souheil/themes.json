@@ -1,0 +1,17 @@
+{
+  "_doc": "Art directions for Souheil videos. illustrate.mjs appends `style` + `noText` to every job with a `theme`, and adds the theme's character sheet as a reference when `withCharacter` is true. Change a theme here and every future panel follows.",
+  "noText": " Absolutely no text, letters, numbers, words, signage or logos anywhere in the image.",
+  "likeness": "He is a man in his early fifties with a stocky build and a broad, full face; short dark wavy hair with visible grey through it and at the temples; a salt-and-pepper goatee and moustache with grey stubble; heavy dark brows; warm brown eyes with slight lines beneath. Exaggerate his real features as a caricaturist would (broad face, strong brow, goatee) but do NOT de-age, slim, smooth or beautify him. Flattering and respectful — he is a CEO and author.",
+  "themes": {
+    "paper": {
+      "label": "Paper City",
+      "character": "public/souheil/_character/paper.png",
+      "style": "Layered paper-cut editorial illustration in the style of a premium business-book cover: warm cream background, saturated mustard-yellow as the single hero accent, charcoal, warm greys and muted sage-teal, crisp flat cut-paper shapes with soft drop shadows between layers, subtle paper grain, calm and intelligent."
+    },
+    "ink": {
+      "label": "Ink & Marker",
+      "character": "public/souheil/_character/ink.png",
+      "style": "Hand-drawn sketchnote illustration on an off-white page: confident black brush-pen linework, loose cross-hatching for shadow, a single mustard-yellow highlighter wash as the only colour, lots of white space, looks drawn live by a skilled illustrator in one take."
+    }
+  }
+}

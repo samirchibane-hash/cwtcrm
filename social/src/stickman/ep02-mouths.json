@@ -1,0 +1,134 @@
+{
+ "_note": "Ep02. Mouth centre (x,y), width w, ORIGINAL-mouth height h to erase, resting mood (1 smile, 0 neutral, -1 frown), all in 768x1344 art px. Optional top: no erasing above this y (keeps Tony's moustache). Measured off gridded crops 2026-12-02.",
+ "b1": {
+  "insp": {
+   "x": 145,
+   "y": 605,
+   "w": 30,
+   "h": 12,
+   "mood": -1
+  },
+  "kid": {
+   "x": 420,
+   "y": 632,
+   "w": 34,
+   "h": 32,
+   "mood": -1
+  },
+  "tony": {
+   "x": 622,
+   "y": 608,
+   "w": 42,
+   "h": 26,
+   "mood": -1,
+   "top": 596
+  }
+ },
+ "b2": {
+  "nole": {
+   "x": 300,
+   "y": 587,
+   "w": 60,
+   "h": 32,
+   "mood": 1
+  },
+  "tony": {
+   "x": 570,
+   "y": 650,
+   "w": 34,
+   "h": 22,
+   "mood": -1,
+   "top": 638
+  }
+ },
+ "b3": {
+  "nole": {
+   "x": 175,
+   "y": 722,
+   "w": 34,
+   "h": 10,
+   "mood": 1
+  },
+  "tony": {
+   "x": 455,
+   "y": 672,
+   "w": 72,
+   "h": 38,
+   "mood": -1
+  }
+ },
+ "b4": {
+  "nole": {
+   "x": 142,
+   "y": 761,
+   "w": 62,
+   "h": 36,
+   "mood": 1
+  },
+  "tony": {
+   "x": 457,
+   "y": 696,
+   "w": 32,
+   "h": 22,
+   "mood": -1,
+   "top": 686
+  },
+  "kid": {
+   "x": 645,
+   "y": 787,
+   "w": 52,
+   "h": 36,
+   "mood": -1
+  }
+ },
+ "b5": {
+  "kid": {
+   "x": 90,
+   "y": 450,
+   "w": 66,
+   "h": 38,
+   "mood": 1,
+   "top": 428
+  },
+  "nole": {
+   "x": 677,
+   "y": 477,
+   "w": 40,
+   "h": 12,
+   "mood": 0.5
+  }
+ },
+ "b6": {
+  "insp": {
+   "x": 622,
+   "y": 612,
+   "w": 34,
+   "h": 14,
+   "mood": -1
+  }
+ },
+ "b7": {
+  "nole": {
+   "x": 132,
+   "y": 666,
+   "w": 32,
+   "h": 18,
+   "mood": 0.5
+  },
+  "tony": {
+   "x": 422,
+   "y": 650,
+   "w": 52,
+   "h": 24,
+   "mood": -1,
+   "top": 632
+  },
+  "kid": {
+   "x": 652,
+   "y": 645,
+   "w": 30,
+   "h": 10,
+   "mood": -1
+  }
+ }
+}

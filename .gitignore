@@ -19,6 +19,12 @@ dist-ssr
 # MCP config (contains API tokens)
 .mcp.json
 
+# Claude Code local settings (permission allowlists can capture tokens/passwords)
+.claude/settings.local.json
+
+# Scraped lead exports (contain contact data — don't commit)
+exports/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -29,3 +35,25 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Social pipeline: code and skills are committed; media is not. Renders, b-roll, voices and
+# Souheil footage live on the external drive (/Volumes/Backup Plus/CWT-Media).
+social/node_modules
+social/out
+social/public/**/*.mp4
+social/public/**/*.mov
+social/public/**/*.mp3
+social/public/**/*.wav
+social/public/**/*.m4a
+social/public/souheil/
+social/public/**/*.png
+social/public/**/*.jpg
+social/public/**/*.webp
+!social/public/product/*.png
+
+# Souheil videos — regenerable from ~/Downloads by scripts/souheil/prepare.mjs
+social/public/souheil/*/proxy.mp4
+social/public/souheil/*/voice.wav
+social/public/souheil/*/storyboard/
+social/public/souheil/*/edit-audio.wav
+social/public/stickman
