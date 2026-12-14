@@ -221,6 +221,40 @@ const PipelineMap = ({ prospects, colorBy, onColorByChange, onOpenProspect }: Pi
     const card = token('--card');
     const ring = token('--ring');
 
+    // State lines + names at every zoom. The basemaps only draw them close in (light: z8+),
+    // which left the national view unreadable for territory work. Ours use tokens, both themes.
+    const muted = token('--muted-foreground');
+    for (const id of ['label_state', 'place_state', 'boundary_state']) {
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'none');
+    }
+    if (map.getSource('openmaptiles')) {
+      const firstLabel = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
+      map.addLayer({
+        id: 'state-lines', type: 'line', source: 'openmaptiles', 'source-layer': 'boundary',
+        filter: ['all', ['==', ['get', 'admin_level'], 4], ['!=', ['get', 'maritime'], 1]],
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': muted,
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 3, 0.45, 8, 0.6],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.7, 6, 1, 10, 1.6],
+        },
+      }, firstLabel);
+      map.addLayer({
+        id: 'state-labels', type: 'symbol', source: 'openmaptiles', 'source-layer': 'place',
+        minzoom: 3, maxzoom: 9,
+        filter: ['==', ['get', 'class'], 'state'],
+        layout: {
+          'text-field': ['coalesce', ['get', 'name_en'], ['get', 'name']],
+          'text-font': ['Noto Sans Regular'],
+          'text-transform': 'uppercase',
+          'text-letter-spacing': 0.08,
+          'text-size': ['interpolate', ['linear'], ['zoom'], 3, 9, 6, 12],
+          'text-max-width': 8,
+        },
+        paint: { 'text-color': muted, 'text-halo-color': card, 'text-halo-width': 1.2 },
+      });
+    }
+
     map.addSource(SOURCE_ID, {
       type: 'geojson',
       data: geojsonRef.current,
