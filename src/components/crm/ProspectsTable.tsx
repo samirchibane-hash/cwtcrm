@@ -1,7 +1,7 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { format } from 'date-fns';
-import { Search, Filter, Download, X, CalendarIcon, ChevronRight, Bookmark, Building2, Star, CornerDownRight, Network } from 'lucide-react';
+import { Search, Filter, Download, X, CalendarIcon, ChevronRight, Bookmark, Building2, Star, CornerDownRight, Network, List, Map as MapIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { Calendar } from '@/components/ui/calendar';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -31,6 +31,10 @@ import {
 } from '@/components/ui/alert-dialog';
 import AddProspectPanel from './AddProspectPanel';
 import SortableTh, { type SortDirection } from './SortableTh';
+import type { MapColorBy } from './PipelineMap';
+
+// MapLibre is ~250 KB gzipped; only load it when someone opens the map.
+const PipelineMap = lazy(() => import('./PipelineMap'));
 
 interface FilterPreset {
   id: string;
@@ -702,6 +706,19 @@ const ProspectsTable = ({ onSelectProspect }: ProspectsTableProps) => {
 
   const sortProps = { sortField, sortDirection, onSort: handleSort };
 
+  // List / Map share every filter, chip and saved view; only the presentation changes.
+  // Kept in the URL (like the filters) so a map of "my Texas quotes" can be shared or refreshed.
+  const layout: 'list' | 'map' = searchParams.get('layout') === 'map' ? 'map' : 'list';
+  const mapColorBy: MapColorBy = searchParams.get('mapColor') === 'type' ? 'type' : 'stage';
+  const setParam = (key: string, value: string | null) => {
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      return next;
+    }, { replace: true });
+  };
+
   const handleRowClick = (prospect: Prospect) => {
     const prospectIds = filteredAndSortedProspects.map(p => p.id);
     navigate(`/company/${prospect.id}`, {
@@ -841,6 +858,25 @@ const ProspectsTable = ({ onSelectProspect }: ProspectsTableProps) => {
             </PopoverContent>
           </Popover>
 
+          <div role="radiogroup" aria-label="Layout" className="flex h-10 items-center rounded-lg border border-input p-0.5">
+            {([['list', 'List', List], ['map', 'Map', MapIcon]] as const).map(([value, label, Icon]) => (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={layout === value}
+                aria-label={`${label} view`}
+                onClick={() => setParam('layout', value === 'map' ? 'map' : null)}
+                className={cn(
+                  'flex h-full items-center gap-1.5 rounded-md px-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  layout === value ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">{label}</span>
+              </button>
+            ))}
+          </div>
           <ExportColumnsPopover data={filteredAndSortedProspects} parentName={parentName} />
           <AddProspectPanel />
         </div>
@@ -961,6 +997,15 @@ const ProspectsTable = ({ onSelectProspect }: ProspectsTableProps) => {
             </>
           )}
         </div>
+      ) : layout === 'map' ? (
+        <Suspense fallback={<Skeleton className="h-[62dvh] min-h-[360px] md:h-[calc(100dvh-19rem)] md:min-h-[480px] rounded-none" aria-label="Loading map" />}>
+          <PipelineMap
+            prospects={filteredAndSortedProspects}
+            colorBy={mapColorBy}
+            onColorByChange={v => setParam('mapColor', v === 'type' ? 'type' : null)}
+            onOpenProspect={handleRowClick}
+          />
+        </Suspense>
       ) : (
         <>
           {/* Mobile: cards instead of a sideways-scrolling table */}

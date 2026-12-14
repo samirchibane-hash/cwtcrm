@@ -679,6 +679,44 @@ export type Database = {
         }
         Relationships: []
       }
+      prospect_geocodes: {
+        Row: {
+          address_key: string
+          geocoded_at: string
+          latitude: number
+          longitude: number
+          precision: string
+          prospect_id: string
+          source: string
+        }
+        Insert: {
+          address_key: string
+          geocoded_at?: string
+          latitude: number
+          longitude: number
+          precision: string
+          prospect_id: string
+          source?: string
+        }
+        Update: {
+          address_key?: string
+          geocoded_at?: string
+          latitude?: number
+          longitude?: number
+          precision?: string
+          prospect_id?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospect_geocodes_prospect_id_fkey"
+            columns: ["prospect_id"]
+            isOneToOne: true
+            referencedRelation: "prospects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       prospects: {
         Row: {
           city: string | null

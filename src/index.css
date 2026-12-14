@@ -280,3 +280,31 @@
     margin-bottom: calc(76px + env(safe-area-inset-bottom, 8px));
   }
 }
+
+/* Pipeline map: MapLibre chrome on design tokens so it follows light/dark.
+   Deliberately outside @layer: maplibre-gl.css is unlayered and would otherwise win. */
+.pipeline-popup .maplibregl-popup-content {
+  padding: 0;
+  border-radius: calc(var(--radius) + 2px);
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 8px 24px -8px hsl(0 0% 0% / 0.25);
+}
+.pipeline-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.pipeline-popup.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.pipeline-popup.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: hsl(var(--card)); }
+.pipeline-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.pipeline-popup.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.pipeline-popup.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: hsl(var(--card)); }
+.pipeline-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: hsl(var(--card)); }
+.pipeline-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: hsl(var(--card)); }
+
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.maplibregl-map .maplibregl-ctrl-attrib.maplibregl-compact-show {
+  background-color: hsl(var(--card) / 0.92);
+  color: hsl(var(--muted-foreground));
+}
+.maplibregl-map .maplibregl-ctrl-attrib a { color: hsl(var(--muted-foreground)); }
+.maplibregl-map .maplibregl-ctrl-attrib.maplibregl-compact { background-color: hsl(var(--card) / 0.92); }
+.dark .maplibregl-map .maplibregl-ctrl-attrib-button { filter: invert(1); }
