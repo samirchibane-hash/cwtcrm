@@ -301,6 +301,7 @@ const PipelineMap = ({ prospects, colorBy, onColorByChange, onOpenProspect }: Pi
       if (!feature) return;
       const source = map.getSource(SOURCE_ID) as GeoJSONSource;
       const zoom = await source.getClusterExpansionZoom(feature.properties.cluster_id);
+      if (mapRef.current !== map) return; // unmounted while we waited
       map.easeTo({ center: (feature.geometry as unknown as { coordinates: [number, number] }).coordinates, zoom: zoom + 0.25 });
     });
     map.on('click', 'points', e => {
@@ -357,7 +358,8 @@ const PipelineMap = ({ prospects, colorBy, onColorByChange, onOpenProspect }: Pi
     const ids = [hoveredId, selectedId].filter(Boolean) as string[];
     ids.forEach(id => map.setFeatureState({ source: SOURCE_ID, id }, { hover: id === hoveredId, selected: id === selectedId }));
     return () => {
-      if (!map.getSource(SOURCE_ID)) return;
+      // On unmount this runs after map.remove(); a removed map throws on getSource.
+      if (mapRef.current !== map || !map.getSource(SOURCE_ID)) return;
       ids.forEach(id => map.setFeatureState({ source: SOURCE_ID, id }, { hover: false, selected: false }));
     };
   }, [hoveredId, selectedId, mapReady, geojson]);
